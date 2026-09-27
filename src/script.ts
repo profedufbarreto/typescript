@@ -1,5 +1,5 @@
-const soma = (a: number, b: number): number =>{
-    return a + b;
+const saudar = (nome: string): void => {
+    console.log(`Olá, ${nome}, seja bem-vindo!`);
 }
 
-console.log(soma(8, 2));
+saudar("Eduardo");
