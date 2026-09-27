@@ -1,6 +1,7 @@
 "use strict";
-const soma = (a, b) => {
-    return a + b;
+const saudar = () => {
+    console.log("Olá, seja bem-vindo!");
 };
-console.log(soma(8, 2));
+saudar();
+saudar();
 //# sourceMappingURL=script.js.map
