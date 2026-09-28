@@ -1,12 +1,17 @@
 "use strict";
-const verificarIdade = (idade) => {
-    if (idade >= 18) {
-        console.log("Você é maior de idade.");
+class Pessoa {
+    nome;
+    idade;
+    constructor(nome, idade) {
+        this.nome = nome;
+        this.idade = idade;
     }
-    else {
-        console.log("Você é menor de idade.");
+    apresentar() {
+        console.log(`Olá, meu nome é ${this.nome} e tenho ${this.idade} anos.`);
     }
-};
-verificarIdade(10);
-verificarIdade(39);
+}
+const p1 = new Pessoa("Eduardo", 39);
+const p2 = new Pessoa("Nicole", 43);
+p1.apresentar();
+p2.apresentar();
 //# sourceMappingURL=script.js.map
