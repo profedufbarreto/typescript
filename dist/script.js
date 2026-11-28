@@ -1,17 +1,37 @@
 "use strict";
-class Pessoa {
-    nome;
-    idade;
-    constructor(nome, idade) {
-        this.nome = nome;
-        this.idade = idade;
+class Conta {
+    titular;
+    saldo;
+    constructor(titular, saldo = 0) {
+        this.titular = titular;
+        this.saldo = saldo;
     }
-    apresentar() {
-        console.log(`Olá, meu nome é ${this.nome} e tenho ${this.idade} anos.`);
+    getSaldo() {
+        return this.saldo;
+    }
+    depositar(valor) {
+        if (valor > 0) {
+            this.saldo += valor;
+        }
+        else {
+            console.log("Valor inválido!");
+        }
+    }
+    sacar(valor) {
+        if (valor > this.saldo) {
+            console.log("Saldo insuficiente!");
+        }
+        else {
+            this.saldo -= valor;
+        }
+    }
+    exibir() {
+        console.log(`${this.titular} | Saldo: R$ ${this.saldo.toFixed(2)}`);
     }
 }
-const p1 = new Pessoa("Eduardo", 39);
-const p2 = new Pessoa("Nicole", 43);
-p1.apresentar();
-p2.apresentar();
+const conta = new Conta("Eduardo", 1000);
+conta.depositar(500);
+conta.sacar(200);
+conta.sacar(5000);
+conta.exibir();
 //# sourceMappingURL=script.js.map
