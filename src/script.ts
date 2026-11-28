@@ -1,39 +1,39 @@
-class Conta{
-    private titular: string;
-    private saldo: number;
+class Animal{
+    nome: string;
 
-    constructor(titular: string, saldo: number = 0){
-        this.titular = titular;
-        this.saldo = saldo;
+    constructor(nome: string){
+        this.nome = nome;
     }
 
-    getSaldo(): number{
-        return this.saldo;
-    }
-
-    depositar(valor: number): void{
-        if(valor > 0){
-            this.saldo += valor;
-        }else{
-            console.log("Valor inválido!");
-        }
-    }
-
-    sacar(valor: number): void{
-        if(valor > this.saldo){
-            console.log("Saldo insuficiente!");
-        }else{
-            this.saldo -= valor;
-        }
-    }
-
-    exibir(): void{
-        console.log(`${this.titular} | Saldo: R$ ${this.saldo.toFixed(2)}`);
+    falar(): void{
+        console.log(`${this.nome} faz um som.`);
     }
 }
 
-const conta = new Conta("Eduardo", 1000);
-conta.depositar(500);
-conta.sacar(200);
-conta.sacar(5000);
-conta.exibir();
+class Cachorro extends Animal{
+    constructor(nome: string){
+        super(nome);
+    }
+
+    falar(): void{
+        console.log(`${this.nome} diz: Au!`);
+    }
+}
+
+class Gato extends Animal{
+    constructor(nome: string){
+        super(nome);
+    }
+
+    falar(): void{
+        console.log(`${this.nome} fiz: Miau!`);
+    }
+}
+
+const animal = new Animal("Bicho");
+const rex = new Cachorro("Rex");
+const mia = new Gato("Mia");
+
+animal.falar();
+rex.falar();
+mia.falar();

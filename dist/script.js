@@ -1,37 +1,33 @@
 "use strict";
-class Conta {
-    titular;
-    saldo;
-    constructor(titular, saldo = 0) {
-        this.titular = titular;
-        this.saldo = saldo;
+class Animal {
+    nome;
+    constructor(nome) {
+        this.nome = nome;
     }
-    getSaldo() {
-        return this.saldo;
-    }
-    depositar(valor) {
-        if (valor > 0) {
-            this.saldo += valor;
-        }
-        else {
-            console.log("Valor inválido!");
-        }
-    }
-    sacar(valor) {
-        if (valor > this.saldo) {
-            console.log("Saldo insuficiente!");
-        }
-        else {
-            this.saldo -= valor;
-        }
-    }
-    exibir() {
-        console.log(`${this.titular} | Saldo: R$ ${this.saldo.toFixed(2)}`);
+    falar() {
+        console.log(`${this.nome} faz um som.`);
     }
 }
-const conta = new Conta("Eduardo", 1000);
-conta.depositar(500);
-conta.sacar(200);
-conta.sacar(5000);
-conta.exibir();
+class Cachorro extends Animal {
+    constructor(nome) {
+        super(nome);
+    }
+    falar() {
+        console.log(`${this.nome} diz: Au!`);
+    }
+}
+class Gato extends Animal {
+    constructor(nome) {
+        super(nome);
+    }
+    falar() {
+        console.log(`${this.nome} fiz: Miau!`);
+    }
+}
+const animal = new Animal("Bicho");
+const rex = new Cachorro("Rex");
+const mia = new Gato("Mia");
+animal.falar();
+rex.falar();
+mia.falar();
 //# sourceMappingURL=script.js.map
