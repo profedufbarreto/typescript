@@ -1,39 +1,10 @@
-class Animal{
-    nome: string;
-
-    constructor(nome: string){
-        this.nome = nome;
-    }
-
-    falar(): void{
-        console.log(`${this.nome} faz um som.`);
+const verificarIdade = (idade: number): void => {
+    if(idade >= 18){
+        console.log("Você é maior de idade.");
+    }else{
+        console.log("Você é menor de idade.");
     }
 }
 
-class Cachorro extends Animal{
-    constructor(nome: string){
-        super(nome);
-    }
-
-    falar(): void{
-        console.log(`${this.nome} diz: Au!`);
-    }
-}
-
-class Gato extends Animal{
-    constructor(nome: string){
-        super(nome);
-    }
-
-    falar(): void{
-        console.log(`${this.nome} fiz: Miau!`);
-    }
-}
-
-const animal = new Animal("Bicho");
-const rex = new Cachorro("Rex");
-const mia = new Gato("Mia");
-
-animal.falar();
-rex.falar();
-mia.falar();
+verificarIdade(10);
+verificarIdade(39);
