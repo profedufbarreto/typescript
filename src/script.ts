@@ -1,39 +1,44 @@
-class Animal {
-    nome: string;
+class Veiculo {
+    marca: string;
+    ano: number;
 
-    constructor(nome: string) {
-        this.nome = nome;
+    constructor(marca: string, ano: number) {
+        this.marca = marca;
+        this.ano = ano;
     }
 
-    falar(): void {
-        console.log(`${this.nome} faz um som.`);
-    }
-}
-
-class Cachorro extends Animal {
-    constructor(nome: string) {
-        super(nome);
-    }
-
-    falar(): void {
-        console.log(`${this.nome} diz: Au!`);
+    descricao(): void {
+        console.log(`${this.marca} (${this.ano})`);
     }
 }
 
-class Gato extends Animal {
-    constructor(nome: string) {
-        super(nome);
+class Carro extends Veiculo {
+    portas: number;
+
+    constructor(marca: string, ano: number, portas: number) {
+        super(marca, ano);
+        this.portas = portas;
     }
 
-    falar(): void {
-        console.log(`${this.nome} diz: Miau!`);
+    descricao(): void {
+        super.descricao();
+        console.log(`Portas: ${this.portas}`);
     }
 }
 
-const animal = new Animal("Bicho");
-const rex = new Cachorro("Rex");
-const mia = new Gato("Mia");
+class Moto extends Veiculo {
+    constructor(marca: string, ano: number) {
+        super(marca, ano);
+    }
 
-animal.falar();
-rex.falar();
-mia.falar();
+    descricao(): void {
+        super.descricao();
+        console.log("Tipo: Moto");
+    }
+}
+
+const carro = new Carro("Fiat", 2020, 4);
+const moto = new Moto("Honda", 2022);
+
+carro.descricao();
+moto.descricao();
