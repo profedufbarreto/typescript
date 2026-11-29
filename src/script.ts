@@ -1,48 +1,37 @@
-class Veiculo {
-    marca: string;
-    ano: number;
+abstract class Pagamento{
+    valor: number;
 
-    constructor(marca: string, ano: number) {
-        this.marca = marca;
-        this.ano = ano;
+    constructor(valor: number){
+        this.valor = valor;
     }
 
-    descricao(): void {
-        console.log(`${this.marca} (${this.ano})`);
+    abstract processar(): void;
+
+    recibo(): void{
+        console.log(`Recibo de R$${this.valor.toFixed(2)}`);
+    }
+    
+}
+
+class Cartao extends Pagamento{
+    processar(): void {
+        const taxa = this.valor * 0.03;
+        console.log(`Cartão: cobrando R$${(this.valor + taxa).toFixed(2)} (com taxa de 3%)`);
     }
 }
 
-class Carro extends Veiculo {
-    portas: number;
-
-    constructor(marca: string, ano: number, portas: number) {
-        super(marca, ano);
-        this.portas = portas;
-    }
-
-    descricao(): void {
-        super.descricao();
-        console.log(`Portas: ${this.portas}`);
+class Pix extends Pagamento{
+    processar(): void {
+        console.log(`Pix: transferindo R$ ${this.valor.toFixed(2)} sem taxa.`);
     }
 }
 
-class Moto extends Veiculo {
-    constructor(marca: string, ano: number) {
-        super(marca, ano);
-    }
-
-    descricao(): void {
-        super.descricao();
-        console.log("Tipo: Moto");
-    }
-}
-
-const apresentacao: Veiculo[] = [
-    new Carro("Fiat", 2020, 4), 
-    new Moto("Honda", 2022), 
-    new Veiculo("VW", 2018)
+const pagamentos: Pagamento[] = [
+    new Cartao(100),
+    new Pix(100),
 ];
 
-for(const veiculo of apresentacao){
-    veiculo.descricao();
+for(const p of pagamentos){
+    p.processar();
+    p.recibo();
 }

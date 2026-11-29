@@ -1,41 +1,30 @@
 "use strict";
-class Veiculo {
-    marca;
-    ano;
-    constructor(marca, ano) {
-        this.marca = marca;
-        this.ano = ano;
+class Pagamento {
+    valor;
+    constructor(valor) {
+        this.valor = valor;
     }
-    descricao() {
-        console.log(`${this.marca} (${this.ano})`);
+    recibo() {
+        console.log(`Recibo de R$${this.valor.toFixed(2)}`);
     }
 }
-class Carro extends Veiculo {
-    portas;
-    constructor(marca, ano, portas) {
-        super(marca, ano);
-        this.portas = portas;
-    }
-    descricao() {
-        super.descricao();
-        console.log(`Portas: ${this.portas}`);
+class Cartao extends Pagamento {
+    processar() {
+        const taxa = this.valor * 0.03;
+        console.log(`Cartão: cobrando R$${(this.valor + taxa).toFixed(2)} (com taxa de 3%)`);
     }
 }
-class Moto extends Veiculo {
-    constructor(marca, ano) {
-        super(marca, ano);
-    }
-    descricao() {
-        super.descricao();
-        console.log("Tipo: Moto");
+class Pix extends Pagamento {
+    processar() {
+        console.log(`Pix: transferindo R$ ${this.valor.toFixed(2)} sem taxa.`);
     }
 }
-const apresentacao = [
-    new Carro("Fiat", 2020, 4),
-    new Moto("Honda", 2022),
-    new Veiculo("VW", 2018)
+const pagamentos = [
+    new Cartao(100),
+    new Pix(100),
 ];
-for (const veiculo of apresentacao) {
-    veiculo.descricao();
+for (const p of pagamentos) {
+    p.processar();
+    p.recibo();
 }
 //# sourceMappingURL=script.js.map
