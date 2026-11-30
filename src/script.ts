@@ -1,37 +1,16 @@
-abstract class Pagamento{
-    valor: number;
+class Pessoa{
+    nome: string;
+    idade: number;
 
-    constructor(valor: number){
-        this.valor = valor;
+    constructor(nome: string, idade: number){
+        this.nome = nome;
+        this.idade = idade;
     }
 
-    abstract processar(): void;
-
-    recibo(): void{
-        console.log(`Recibo de R$${this.valor.toFixed(2)}`);
-    }
-    
-}
-
-class Cartao extends Pagamento{
-    processar(): void {
-        const taxa = this.valor * 0.03;
-        console.log(`Cartão: cobrando R$${(this.valor + taxa).toFixed(2)} (com taxa de 3%)`);
+    apresentar(): void{
+        console.log(`Olá, meu nome é ${this.nome} e tenho ${this.idade} anos.`);
     }
 }
 
-class Pix extends Pagamento{
-    processar(): void {
-        console.log(`Pix: transferindo R$ ${this.valor.toFixed(2)} sem taxa.`);
-    }
-}
-
-const pagamentos: Pagamento[] = [
-    new Cartao(100),
-    new Pix(100),
-];
-
-for(const p of pagamentos){
-    p.processar();
-    p.recibo();
-}
+const p = new Pessoa("Eduardo", 39);
+p.apresentar();
